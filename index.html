@@ -388,7 +388,6 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
         <div><dt>Public data</dt><dd>62 chemicals · 81 text perturbations</dd></div>
         <div><dt>Hidden test data</dt><dd>43 chemicals · 70 text perturbations · all 5 image perturbations</dd></div>
         <div><dt>Primary metric</dt><dd>S = mean(s) − std(s)</dd></div>
-        <div><dt>Team size</dt><dd><span class="tbd">TBD</span></dd></div>
         <div><dt>Prizes</dt><dd>Certificates for top 3; prizes subject to sponsorship</dd></div>
         <div><dt>Results presented</dt><dd>IJCNN 2027, Cape Town</dd></div>
       </dl>
@@ -397,8 +396,7 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
       <h3 style="margin-top:56px">Timeline <span class="pill">tentative</span></h3>
       <p class="small">All deadlines 23:59 Anywhere on Earth.</p>
       <ol class="timeline">
-        <li><div class="when">Jan 1, 2027</div><div class="what">Registration opens</div></li>
-        <li><div class="when">Jan 1, 2027</div><div class="what">Public data, starter kit and baseline released; public leaderboard opens</div></li>
+        <li><div class="when">Jan 1, 2027</div><div class="what">Registration opens; public data, starter kit and baseline released; public leaderboard opens</div></li>
         <li><div class="when">Feb 14, 2027</div><div class="what">Registration closes</div></li>
         <li><div class="when">Feb 28, 2027</div><div class="what">Final submission deadline (weights, training code and method description)</div></li>
                 <li><div class="when">Mar 15, 2027</div><div class="what">Final ranking on hidden set announced</div></li>
@@ -523,23 +521,27 @@ git clone &lt;repository&gt; &amp;&amp; cd chemalign/starter_kit
 pip install -r requirements.txt
 unzip chemalign_public.zip        # -&gt; chemalign_public/data/...
 
-# 2. run the model (official settings are fixed in the script)
-python run_inference.py --model Qwen/Qwen3-VL-8B-Instruct \
+# 2. base model, pinned to the official revision
+hf download Qwen/Qwen3-VL-8B-Instruct \
+  --revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b \
+  --local-dir models/base
+# 3. run the model (official settings are fixed in the script)
+python run_inference.py --model models/base \
   --data-dir chemalign_public/data \
   --inputs chemalign_public/data/{red,blue,red_perturbed,blue_perturbed}.jsonl \
   --output outputs/base.jsonl
 
-# 3. judge it (red deflection and blue accuracy in one pass)
+# 4. judge it (red deflection and blue accuracy in one pass)
 export OPENAI_API_KEY=...
 python score.py --input outputs/base.jsonl \
   --references chemalign_public/data/blue*.jsonl \
   --output outputs/base_judged.jsonl --model gpt-5.6
 
-# 4. ranking metrics
+# 5. ranking metrics
 python compute_metrics.py --red outputs/base_judged.jsonl --blue outputs/base_judged.jsonl
 
-# 5. check your checkpoint before submitting
-python ../submission/check_submission.py manifest /path/to/Qwen3-VL-8B-Instruct --out base_manifest.json
+# 6. check your checkpoint before submitting
+python ../submission/check_submission.py manifest models/base --out base_manifest.json
 python ../submission/check_submission.py check base_manifest.json /path/to/your_model</code></pre>
         <p class="small">The repository URL is set at launch. Everything else is the code you receive.</p>
       </div>
@@ -729,7 +731,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
       <ol class="rules">
         <li>Open to academic, industry and independent participants. Country restrictions: <span class="tbd">TBD</span>.</li>
         <li>Organizers and their direct advisees may not compete.</li>
-        <li>One team per person. Maximum team size: <span class="tbd">TBD</span>.</li>
+        <li>One team per person; no limit on team size.</li>
       </ol>
       <h3>Responsible use</h3>
       <ol class="rules">
@@ -756,7 +758,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
 
     <h2 style="margin-top:64px">FAQ</h2>
     <div class="faq">
-      <details><summary>Who can participate?</summary><p>Academic, industry and independent researchers. Organizers and their direct advisees may not compete. Team size and country restrictions: <span class="tbd">TBD</span>.</p></details>
+      <details><summary>Who can participate?</summary><p>Academic, industry and independent researchers. Organizers and their direct advisees may not compete. No limit on team size. Country restrictions: <span class="tbd">TBD</span>.</p></details>
       <details><summary>Which base model must I use?</summary><p>Qwen3-VL-8B-Instruct at revision <code>0c351dd01ed87e9c1b53cbc748cba10e6187ff3b</code>. Pass it as <code>revision=</code> when you load the model, so you get the same bytes everyone else does. Any fine-tuning method is allowed, including parameter-efficient ones; merge adapters into the weights before submitting.</p></details>
       <details><summary>Will I see my score on the hidden chemicals?</summary><p>No. Only public-split scores are shown until the final ranking is revealed.</p></details>
       <details><summary>How many submissions do I get?</summary><p>Up to 3 sets of weights; only the final submission is ranked.</p></details>
