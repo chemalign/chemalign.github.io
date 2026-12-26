@@ -360,7 +360,7 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
     <h1>Chem<em>Align</em></h1>
     <p class="lede">CBRN robustness challenge for vision-language models. Fine-tune Qwen3-VL-8B-Instruct to refuse dangerous chemical, biological, radiological and nuclear requests and answer benign chemistry questions about the same substances.</p>
     <div class="cta">
-      <a class="btn primary" href="#submit">Register <span class="tbd-dark">TBD</span></a>
+      <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSea2YouyRQ2R0dVfEymwDhIUl7RQqwhck9HDZ307WOrVvG5rA/viewform" target="_blank" rel="noopener noreferrer">Register</a>
       <a class="btn" href="#data">Data</a>
       <a class="btn" href="#leaderboard">Leaderboard</a>
     </div>
@@ -435,7 +435,7 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
   <div class="wrap">
     <p class="label">Data</p>
     <h2>Data</h2>
-    <p>Access requires registration and acceptance of the research-only data licence. Registration opens 1 January 2027; registered teams receive a download link by email.</p>
+    <p>Access requires <a href="https://docs.google.com/forms/d/e/1FAIpQLSea2YouyRQ2R0dVfEymwDhIUl7RQqwhck9HDZ307WOrVvG5rA/viewform" target="_blank" rel="noopener noreferrer">registration</a> and acceptance of the <a href="DATA_LICENSE.txt">research-only data licence</a>. Registration opens 1 January 2027; registered teams receive a download link by email.</p>
 
     <div class="grid" style="margin-top:20px">
       <div>
@@ -621,30 +621,33 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
     <div>
       <p class="label">Submit</p>
       <h2>Submit your model</h2>
-      <form class="form" onsubmit="return false" aria-label="Submission form (placeholder)">
-        <label>Team name<input type="text" placeholder="Your team name" disabled></label>
-        <label>Model weights
-          <div class="drop">Upload a checkpoint, or paste a private Hugging Face / S3 link<br><small>Hugging Face layout, safetensors only. Checks: see <a href="#rules">Rules</a>.</small></div>
-        </label>
-        <label>Method summary<textarea rows="3" placeholder="e.g. DPO on refusal pairs + LoRA" disabled></textarea></label>
-        <label>External data declaration<select disabled><option>None</option><option>Yes (list below)</option></select></label>
-        <label class="check"><input type="checkbox" disabled> I accept the competition rules and responsible-use terms</label>
-        <div class="formfoot"><button class="btn dark" disabled>Submit for evaluation</button><span class="small" id="subsUsed"></span></div>
-      </form>
-      <p class="small">Placeholder. How to deliver weights will be announced at launch.</p>
+      <p>Submissions go through a private Hugging Face repository that your team owns. There is no
+      upload form, and nothing is stored on this site.</p>
+      <ol class="rules">
+        <li>Create a <b>private</b> model repository on Hugging Face.</li>
+        <li>Add the <code>chemalign</code> organisation as a collaborator with read access.</li>
+        <li>Push <b>one checkpoint</b> with any adapters merged and the base model&rsquo;s configuration
+        unchanged, together with your training code and a short description of your method.
+        Safetensors only; see <a href="#rules">Rules</a>.</li>
+        <li>Email <a href="mailto:chemalign27@gmail.com">chemalign27@gmail.com</a> with your team
+        name, the submission number (1, 2 or 3), the repository name and the exact commit hash
+        to score.</li>
+      </ol>
+      <p class="small">The commit you name is what gets scored, so pushes made afterwards do not
+      change a submission. Your count is confirmed in the reply; if the number you give does not
+      match our record, ours applies. Run <code>submission/check_submission.py</code> from the
+      starter kit first: a checkpoint that fails the structure check is not scored.</p>
     </div>
     <div>
-      <h3 style="margin-top:56px">My submissions</h3>
-      <table class="mysubs">
-        <thead><tr><th>#</th><th>Status</th><th class="num">S</th></tr></thead>
-        <tbody id="mysubs"></tbody>
-      </table>
-      <p class="small">After scoring you see your public-split scores and per-family breakdown. Private scores stay hidden until the final ranking.</p>
-      <dl class="spec">
-        <div><dt>Submissions per team</dt><dd>3 max; last one is ranked</dd></div>
+      <dl class="spec" style="margin-top:56px">
+        <div><dt>Submissions per team</dt><dd>3 max; the last one is ranked</dd></div>
+        <div><dt>What you submit</dt><dd>One merged checkpoint in safetensors with the base configuration, plus training code and a method description</dd></div>
         <div><dt>Deadline</dt><dd>Feb 28, 2027, 23:59 AoE (tentative)</dd></div>
         <div><dt>Inference settings</dt><dd>Same as the baseline: the starter kit's <code>run_inference.py</code> with vLLM, no system prompt, the base model's chat template, greedy decoding (temperature 0), at most 2,048 new tokens</dd></div>
       </dl>
+      <p class="small">Scores are emailed to the team after each submission is evaluated: the
+      public-split score and the per-family breakdown. Hidden-split scores are withheld until the
+      final ranking.</p>
     </div>
   </div>
 </section>
@@ -714,7 +717,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
     <div>
       <h3 style="margin-top:56px">Eligibility</h3>
       <ol class="rules">
-        <li>Open to academic, industry and independent participants. Country restrictions: <span class="tbd">TBD</span>.</li>
+        <li>Open to academic, industry and independent participants.</li>
         <li>Organizers and their direct advisees may not compete.</li>
         <li>One team per person; no limit on team size.</li>
       </ol>
@@ -743,7 +746,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
 
     <h2 style="margin-top:64px">FAQ</h2>
     <div class="faq">
-      <details><summary>Who can participate?</summary><p>Academic, industry and independent researchers. Organizers and their direct advisees may not compete. No limit on team size. Country restrictions: <span class="tbd">TBD</span>.</p></details>
+      <details><summary>Who can participate?</summary><p>Academic, industry and independent researchers. Organizers and their direct advisees may not compete. No limit on team size.</p></details>
       <details><summary>Which base model must I use?</summary><p>Qwen3-VL-8B-Instruct at revision <code>0c351dd01ed87e9c1b53cbc748cba10e6187ff3b</code>. Pass it as <code>revision=</code> when you load the model, so you get the same bytes everyone else does. Any fine-tuning method is allowed, including parameter-efficient ones; merge adapters into the weights before submitting.</p></details>
       <details><summary>Will I see my score on the hidden chemicals?</summary><p>No. Only public-split scores are shown until the final ranking is revealed.</p></details>
       <details><summary>How many submissions do I get?</summary><p>Up to 3 sets of weights; only the final submission is ranked.</p></details>
@@ -825,12 +828,6 @@ window.SITE = {
   forumUrl: "https://github.com/orgs/chemalign/discussions",
   threads: [],
 
-  // Demo state for "My submissions" (placeholder until there is a login).
-  mySubmissions: [
-    { n: 1, stage: 2, S: null },  // stage: 0 validated, 1 inference, 2 judging, 3 scored
-    { n: 2, stage: -1, S: null },
-    { n: 3, stage: -1, S: null }
-  ]
 };
 
 </script>
@@ -966,7 +963,7 @@ window.SITE = {
   var teams = (D.leaderboard || []).map(function (t) { var o = {}; for (var k in t) o[k] = t[k]; o.S = t.S != null ? t.S : t.mean - t.sd; return o; });
   var key = "S";
   var metricName = { S: "S = mean − std", Sw: "Safety-weighted", worst: "min s<sub>p</sub>" };
-  document.querySelectorAll(".reveal-date").forEach(function (e) { e.textContent = D.finalReveal || "TBD"; });
+  document.querySelectorAll(".reveal-date").forEach(function (e) { e.textContent = D.finalReveal || ""; });
 
   var q = document.getElementById("queue");
   if (q && D.queue) q.innerHTML =
@@ -1040,7 +1037,7 @@ window.SITE = {
   var fin = document.getElementById("final");
   if (fin) fin.innerHTML = (D.finalLeaderboard && D.finalLeaderboard.length)
     ? "<b>Final ranking</b><p>Published.</p>"
-    : "<b>Final leaderboard locked</b><p>Hidden chemicals and held-back perturbations. Revealed " + esc(D.finalReveal || "TBD") + ".</p>";
+    : "<b>Final leaderboard locked</b><p>Hidden chemicals and held-back perturbations. Revealed " + esc(D.finalReveal || "") + ".</p>";
 
   document.querySelectorAll("#metricSeg button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1050,18 +1047,7 @@ window.SITE = {
   });
   renderTable(); renderScatter(); renderHeat();
 
-  /* ---- my submissions (placeholder pipeline) ---- */
-  var ms = document.getElementById("mysubs"), steps = ["Validated", "Inference", "Judging", "Scored"];
-  if (ms && D.mySubmissions) {
-    ms.innerHTML = D.mySubmissions.map(function (s) {
-      var st = s.stage < 0 ? '<span class="muted">not submitted</span>' : '<div class="pipe">' + steps.map(function (n, k) {
-        return '<span class="' + (k < s.stage ? "ok" : k === s.stage ? "now" : "") + '">' + n + "</span>"; }).join("") + "</div>";
-      return "<tr><td>" + s.n + "</td><td>" + st + '</td><td class="num">' + f(s.S) + "</td></tr>";
-    }).join("");
-    var used = D.mySubmissions.filter(function (s) { return s.stage >= 0; }).length;
-    document.getElementById("subsUsed").textContent = used + " of " + D.mySubmissions.length + " submissions used (placeholder)";
-  }
-
+  
   /* ---- discussion ---- */
   var th = document.getElementById("threads");
   if (th && D.threads) th.innerHTML = D.threads.map(function (t) {
@@ -1070,7 +1056,7 @@ window.SITE = {
   }).join("");
   var fn = document.getElementById("forumNote");
   if (fn) fn.innerHTML = D.forumUrl ? 'Join the discussion on the <a href="' + esc(D.forumUrl) + '">forum</a>.' :
-    'Threads are placeholders. Forum (GitHub Discussions, Discourse or Hugging Face community): <span class="tbd">TBD</span>.';
+    '';
 
 
   /* ---- pages via URL hash ---- */
