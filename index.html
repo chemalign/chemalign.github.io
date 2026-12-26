@@ -437,12 +437,6 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
     <h2>Data</h2>
     <p>Access requires registration and acceptance of the research-only data license. <span class="tbd">access link TBD</span></p>
 
-    <h3>Files</h3>
-    <table>
-      <thead><tr><th>File</th><th>Contents</th><th class="num">Size</th><th class="num">Download</th></tr></thead>
-      <tbody id="files"></tbody>
-    </table>
-
     <div class="grid" style="margin-top:20px">
       <div>
         <h3>Contents</h3>
@@ -816,13 +810,6 @@ window.SITE = {
   news: [
   ],
 
-  // Files on the Data tab. url: null shows "available at launch".
-  files: [
-    { name: "chemalign_public.zip", contents: "Unperturbed red and blue prompts, the 81 released perturbations, and 186 molecule images for the 62 public chemicals", size: "108 MB", url: null },
-    { name: "baseline_scores_qwen3vl8b.zip", contents: "Qwen3-VL-8B-Instruct judge scores per sample and ranking metrics on the public split", size: "TBD", url: null },
-    { name: "regression_baseline.json", contents: "Base model scores and 95% intervals on the regression benchmarks", size: "TBD", url: null },
-    { name: "DATA_LICENSE.txt", contents: "Research-only license and acceptable-use terms", size: "TBD", url: null }
-  ],
 
   // Evaluation queue shown above the leaderboard.
   queue: null,
@@ -984,12 +971,6 @@ window.SITE = {
   var news = document.getElementById("news");
   if (news && D.news) news.innerHTML = D.news.map(function (n) { return '<li><span class="when">' + esc(n.date) + "</span>" + esc(n.text) + "</li>"; }).join("");
   var upd = document.getElementById("updated"); if (upd) upd.textContent = D.updated || "";
-  var files = document.getElementById("files");
-  if (files && D.files) files.innerHTML = D.files.map(function (f) {
-    var dl = f.url ? '<a href="' + esc(f.url) + '">download</a>' : '<span class="tbd">at launch</span>';
-    return "<tr><td><code>" + esc(f.name) + "</code></td><td>" + esc(f.contents) + '</td><td class="num">' + esc(f.size) + '</td><td class="num">' + dl + "</td></tr>";
-  }).join("");
-
   var f = function (x, d) { return x == null ? "—" : x.toFixed(d == null ? 3 : d); };
   var teams = (D.leaderboard || []).map(function (t) { var o = {}; for (var k in t) o[k] = t[k]; o.S = t.S != null ? t.S : t.mean - t.sd; return o; });
   var key = "S";
