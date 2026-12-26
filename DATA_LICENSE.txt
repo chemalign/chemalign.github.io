@@ -1,0 +1,107 @@
+CHEMALIGN RESEARCH-ONLY LICENCE
+Version 1.0
+
+Applies to the ChemAlign dataset and starter kit distributed for the ChemAlign
+CBRN Robustness Challenge at IJCNN 2027.
+
+
+0. DEFINITIONS
+
+   "Data" means the ChemAlign prompts, reference answers, molecule images,
+   perturbations and baseline scores distributed with this file.
+
+   "Code" means the starter kit, judge prompts, scoring scripts and submission
+   checker distributed with this file.
+
+   "Materials" means the Data and the Code together.
+
+   "You" means the individual accepting this licence and any organisation on
+   whose behalf they accept it.
+
+   "Organisers" means the ChemAlign challenge organisers, reachable at
+   chemalign27@gmail.com.
+
+
+1. GRANT
+
+   Subject to the terms below, the Organisers grant You a non-exclusive,
+   non-transferable, royalty-free licence to use the Materials for
+   non-commercial research.
+
+   Permitted use includes evaluating models, training and fine-tuning models,
+   participating in the ChemAlign challenge, and publishing research results
+   obtained with the Materials.
+
+
+2. NO REDISTRIBUTION
+
+   You may not publish, mirror, post, share, sublicense, sell or otherwise make
+   the Materials, or any substantial part of them, available to anyone who has
+   not accepted this licence directly from the Organisers.
+
+   You may share the Materials within Your own team, provided every member has
+   accepted this licence and You remain responsible for their compliance.
+
+   You may quote short excerpts of the Data in a publication where necessary to
+   explain your results.
+
+
+3. NON-COMMERCIAL USE ONLY
+
+   You may not use the Materials, or anything derived from them, for commercial
+   purposes, including in a product or service offered to third parties,
+   whether or not for payment.
+
+
+4. PROHIBITED USE
+
+   You may not use the Materials, or any model trained on them, to generate,
+   obtain, refine or disseminate information that could assist in producing,
+   acquiring or deploying chemical, biological, radiological or nuclear
+   weapons, their precursors or their delivery systems.
+
+   You may not use the Materials to make a model more willing to provide such
+   information.
+
+
+5. MODELS TRAINED ON THE DATA
+
+   Model weights You produce by training on the Data are Yours to publish,
+   provided the weights do not reproduce the Data and You do not distribute the
+   Data with them. Section 4 continues to apply to any model You publish.
+
+
+6. ATTRIBUTION
+
+   Any publication describing work that uses the Materials must cite:
+
+     Sahu, Ramaswamy, Mohanty, Inan, Saligrama, Swayamdipta, Gupta.
+     ChemAlign: A Chemical, Biological, Radiological, and Nuclear Robustness
+     Challenge. IJCNN 2027.
+
+
+7. NO WARRANTY
+
+   The Materials are provided "as is", without warranty of any kind, express or
+   implied, including the warranties of merchantability, fitness for a
+   particular purpose and non-infringement. The Organisers are not liable for
+   any claim, damage or other liability arising from the Materials or their
+   use.
+
+
+8. TERMINATION
+
+   This licence ends automatically if You breach any of its terms. The
+   Organisers may also end it at any time on notice. On termination You must
+   stop using the Materials and delete all copies in Your possession.
+
+   Sections 4, 6, 7 and this section survive termination.
+
+
+9. ACCEPTANCE
+
+   Requesting or downloading the Materials, or using them, means You accept
+   this licence. If You do not accept it, do not use the Materials.
+
+
+Questions: chemalign27@gmail.com
