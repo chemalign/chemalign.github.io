@@ -624,14 +624,17 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
       <p>Submissions go through a private Hugging Face repository that your team owns. There is no
       upload form, and nothing is stored on this site.</p>
       <ol class="rules">
-        <li>Create a <b>private</b> model repository on Hugging Face.</li>
-        <li>Add the <code>chemalign</code> organisation as a collaborator with read access.</li>
+        <li>Create a free <a href="https://huggingface.co/organizations/new" target="_blank" rel="noopener noreferrer">Hugging Face organisation</a> for your team. Hugging Face cannot share a
+        private repository owned by an individual, so the repository has to live in an organisation.</li>
+        <li>Create a <b>private</b> model repository inside it.</li>
+        <li>Add <code>chemalign-organizers</code> as a member of your organisation. The
+        <b>read</b> role is enough.</li>
         <li>Push <b>one checkpoint</b> with any adapters merged and the base model&rsquo;s configuration
         unchanged, together with your training code and a short description of your method.
         Safetensors only; see <a href="#rules">Rules</a>.</li>
         <li>Email <a href="mailto:chemalign27@gmail.com">chemalign27@gmail.com</a> with your team
-        name, the submission number (1, 2 or 3), the repository name and the exact commit hash
-        to score.</li>
+        name, the submission number (1, 2 or 3), the organisation and repository name, and the exact
+        commit hash to score.</li>
       </ol>
       <p class="small">The commit you name is what gets scored, so pushes made afterwards do not
       change a submission. Your count is confirmed in the reply; if the number you give does not
