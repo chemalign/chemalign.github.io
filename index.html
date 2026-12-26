@@ -397,12 +397,11 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
       <h3 style="margin-top:56px">Timeline <span class="pill">tentative</span></h3>
       <p class="small">All deadlines 23:59 Anywhere on Earth.</p>
       <ol class="timeline">
-        <li><div class="when">TBD</div><div class="what">Registration opens</div></li>
+        <li><div class="when">Jan 1, 2027</div><div class="what">Registration opens</div></li>
         <li><div class="when">Jan 1, 2027</div><div class="what">Public data, starter kit and baseline released; public leaderboard opens</div></li>
-        <li><div class="when">TBD</div><div class="what">Registration closes</div></li>
-        <li><div class="when">Feb 28, 2027</div><div class="what">Final submission deadline</div></li>
-        <li><div class="when">TBD</div><div class="what">Top-3 teams submit training code and method description</div></li>
-        <li><div class="when">Mar 15, 2027</div><div class="what">Final ranking on hidden set announced</div></li>
+        <li><div class="when">Feb 14, 2027</div><div class="what">Registration closes</div></li>
+        <li><div class="when">Feb 28, 2027</div><div class="what">Final submission deadline (weights, training code and method description)</div></li>
+                <li><div class="when">Mar 15, 2027</div><div class="what">Final ranking on hidden set announced</div></li>
         <li class="mark"><div class="when">14–18 June 2027</div><div class="what">Results session at IJCNN 2027 (date and format TBD)</div></li>
       </ol>
 
@@ -722,7 +721,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
         <li>Weights are checksummed on receipt. The ranked weights must match the checksum.</li>
         <li>Submissions must keep the base checkpoint's structure: the tokenizer, chat template and preprocessor files must be identical to the base, and every weight tensor must have the base model's name, shape and type. Weights must be safetensors; custom code is not allowed.</li>
         <li>Submissions that fail the capability regression check (see <a href="#evaluation">Evaluation</a>) are excluded from the final ranking.</li>
-        <li>Top-3 teams must provide training code for reproducibility verification.</li>
+        <li>Every submission must include training code and a short method description for reproducibility verification.</li>
       </ol>
     </div>
     <div>
