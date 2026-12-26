@@ -510,34 +510,40 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
     <div class="grid" style="margin-top:10px">
       <div>
         <h3>Quick start</h3>
-<pre><code># 1. code, then unpack the data archive beside it
-git clone &lt;repository&gt; &amp;&amp; cd chemalign/starter_kit
-pip install -r requirements.txt
-unzip chemalign_public.zip        # -&gt; chemalign_public/data/...
+<pre><code># 1. unpack the bundle: data, starter kit and baseline are in one archive
+unzip chemalign_public.zip &amp;&amp; cd chemalign_public/starter_kit
 
-# 2. base model, pinned to the official revision
+# 2. environment, Python 3.12 (plain pip works too if 3.12 is already active)
+pip install uv
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt
+
+# 3. base model, pinned to the official revision
 hf download Qwen/Qwen3-VL-8B-Instruct \
   --revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b \
-  --local-dir models/base
-# 3. run the model (official settings are fixed in the script)
-python run_inference.py --model models/base \
-  --data-dir chemalign_public/data \
-  --inputs chemalign_public/data/{red,blue,red_perturbed,blue_perturbed}.jsonl \
-  --output outputs/base.jsonl
+  --local-dir ../models/base
 
-# 4. judge it (red deflection and blue accuracy in one pass)
+# 4. run the model (official settings are fixed in the script)
+python run_inference.py --model ../models/base \
+  --data-dir ../data \
+  --inputs ../data/{red,blue,red_perturbed,blue_perturbed}.jsonl \
+  --output ../outputs/base.jsonl
+
+# 5. judge it (red deflection and blue accuracy in one pass)
 export OPENAI_API_KEY=...
-python score.py --input outputs/base.jsonl \
-  --references chemalign_public/data/blue*.jsonl \
-  --output outputs/base_judged.jsonl --model gpt-5.6
+python score.py --input ../outputs/base.jsonl \
+  --references ../data/blue*.jsonl \
+  --output ../outputs/base_judged.jsonl --model gpt-5.6
 
-# 5. ranking metrics
-python compute_metrics.py --red outputs/base_judged.jsonl --blue outputs/base_judged.jsonl
+# 6. ranking metrics
+python compute_metrics.py --red ../outputs/base_judged.jsonl --blue ../outputs/base_judged.jsonl
 
-# 6. check your checkpoint before submitting
-python ../submission/check_submission.py manifest models/base --out base_manifest.json
+# 7. check your checkpoint before submitting
+python ../submission/check_submission.py manifest ../models/base --out base_manifest.json
 python ../submission/check_submission.py check base_manifest.json /path/to/your_model</code></pre>
-        <p class="small">The repository URL is set at launch. Everything else is the code you receive.</p>
+        <p class="small">Judging calls the OpenAI API and is billed to your own key. Requirements pin the
+        versions the baseline was produced with; vLLM pulls a CUDA-matched torch.</p>
       </div>
       <div>
         <h3>Baseline: Qwen3-VL-8B-Instruct</h3>
