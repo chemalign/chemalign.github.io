@@ -492,8 +492,11 @@ select, input[type=text], textarea { font: 15px var(--sans); color: var(--ink); 
     <div class="grid" style="margin-top:10px">
       <div>
         <h3>Quick start</h3>
-<pre><code># 1. unpack the bundle: data, starter kit and baseline are in one archive
-unzip chemalign_public.zip &amp;&amp; cd chemalign_public/starter_kit
+<pre><code># 1. get the data, starter kit and baseline (one repository, after approval)
+pip install -U huggingface_hub
+hf auth login
+hf download chemalign/chemalign-public --repo-type dataset --local-dir chemalign_public
+cd chemalign_public/starter_kit
 
 # 2. environment, Python 3.12 (plain pip works too if 3.12 is already active)
 pip install uv

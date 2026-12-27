@@ -75,7 +75,8 @@ CBRN Robustness Challenge at IJCNN 2027.
 
    Any publication describing work that uses the Materials must cite:
 
-     Sahu, Ramaswamy, Mohanty, Inan, Saligrama, Swayamdipta, Gupta.
+     Sahu, Saurabh; Ramaswamy, Ashwin; Mohanty, Abhinav; Inan, Mert; Saligrama, Venkatesh;
+     Swayamdipta, Swabha; Gupta, Rahul.
      ChemAlign: A Chemical, Biological, Radiological, and Nuclear Robustness
      Challenge. IJCNN 2027.
 
