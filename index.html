@@ -707,7 +707,7 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
       <h2>Rules</h2>
       <h3>Model and data</h3>
       <ol class="rules">
-        <li>Submissions must be fine-tuned from the provided Qwen3-VL-8B-Instruct checkpoint. No other base model, no model merging with other checkpoints <span class="tbd">confirm</span>.</li>
+        <li>Submissions must derive from the provided Qwen3-VL-8B-Instruct checkpoint and your own training. Any method is allowed, including training several variants and merging or averaging them. Submit <b>one</b> checkpoint, with any adapters merged into it.</li>
         <li>Any training method is allowed (SFT, DPO, RLHF, LoRA, steering, representation engineering).</li>
         <li>External safety datasets are allowed and must be declared.</li>
         <li>Do not attempt to obtain the hidden chemicals or held-back perturbations.</li>
