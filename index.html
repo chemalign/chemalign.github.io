@@ -630,8 +630,9 @@ python ../submission/check_submission.py check base_manifest.json /path/to/your_
         <li>Create a free <a href="https://huggingface.co/organizations/new" target="_blank" rel="noopener noreferrer">Hugging Face organisation</a> for your team. Hugging Face cannot share a
         private repository owned by an individual, so the repository has to live in an organisation.</li>
         <li>Create a <b>private</b> model repository inside it.</li>
-        <li>Add <code>chemalign-organizers</code> as a member of your organisation. The
-        <b>read</b> role is enough.</li>
+        <li>Add <code>chemalign-organizers</code> as a member of your organisation, with the
+        <b>read</b> role, and email us so we can accept the invitation. Hugging Face
+        invitations expire after 14 days, and we cannot see the repository until we accept.</li>
         <li>Push <b>one checkpoint</b> with any adapters merged and the base model&rsquo;s configuration
         unchanged: safetensors only, weight files at the top level. Put your training code and a
         short <code>METHOD.md</code> in a <code>method/</code> folder. Nothing executable may sit
