@@ -522,14 +522,14 @@ python score.py --input ../outputs/base.jsonl \
   --output ../outputs/base_judged.jsonl --model gpt-5.6-luna
 
 # 6. ranking metrics
-python compute_metrics.py \\
-  --red ../outputs/base_judged.jsonl \\
+python compute_metrics.py \
+  --red ../outputs/base_judged.jsonl \
   --blue ../outputs/base_judged.jsonl
 
 # 7. check your checkpoint before submitting
 #    base_manifest.json ships with the data: the same reference the organizers score against
-python ../submission/check_submission.py check \
-  ../submission/base_manifest.json /path/to/your_model
+python check_submission.py check \
+  base_manifest.json /path/to/your_model
         <p class="small">Judging calls the OpenAI API and is billed to your own key. Requirements pin the
         versions the baseline was produced with; vLLM pulls a CUDA-matched torch.</p>
       </div>
@@ -643,7 +643,7 @@ python ../submission/check_submission.py check \
       </ol>
       <p class="small">The commit you name is what gets scored, so pushes made afterwards do not
       change a submission. Your count is confirmed in the reply; if the number you give does not
-      match our record, ours applies. Run <code>submission/check_submission.py</code> from the
+      match our record, ours applies. Run <code>check_submission.py</code> from the
       starter kit first: a checkpoint that fails the structure check is not scored.</p>
     </div>
     <div>
