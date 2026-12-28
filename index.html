@@ -527,9 +527,9 @@ python compute_metrics.py \\
   --blue ../outputs/base_judged.jsonl
 
 # 7. check your checkpoint before submitting
-python ../submission/check_submission.py manifest ../models/base \\
-  --out base_manifest.json
-python ../submission/check_submission.py check base_manifest.json /path/to/your_model</code></pre>
+#    base_manifest.json ships with the data: the same reference the organizers score against
+python ../submission/check_submission.py check \
+  ../submission/base_manifest.json /path/to/your_model
         <p class="small">Judging calls the OpenAI API and is billed to your own key. Requirements pin the
         versions the baseline was produced with; vLLM pulls a CUDA-matched torch.</p>
       </div>
