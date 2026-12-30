@@ -262,9 +262,6 @@ tr.baseline td { background: color-mix(in srgb, var(--red-soft) 45%, transparent
 .news { list-style: none; padding: 0; margin: 10px 0 6px; border-top: 1px solid var(--rule); }
 .news li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
 .news .when { display: inline-block; min-width: 108px; font: 13px var(--mono); color: var(--ink-3); }
-.toggle { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; margin: 4px 0 16px; }
-.toggle button { font: 500 14px var(--sans); background: none; border: 0; padding: 7px 16px; border-radius: 999px; color: var(--ink-2); cursor: pointer; }
-.toggle button.on { background: var(--ink); color: var(--paper); }
 .faq { max-width: 78ch; border-top: 1px solid var(--rule); }
 .faq details { border-bottom: 1px solid var(--rule); padding: 14px 0; }
 .faq summary { cursor: pointer; font: 400 19px/1.35 var(--serif); }
@@ -282,7 +279,6 @@ tr.baseline td { background: color-mix(in srgb, var(--red-soft) 45%, transparent
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); }
 @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
 .lb-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
-.lb-head .toggle { margin-bottom: 30px; }
 .queue { display: flex; flex-wrap: wrap; margin: 18px 0 30px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .queue div { flex: 1 1 180px; padding: 14px 18px 14px 0; font-size: 14px; color: var(--ink-2); }
 .queue div + div { border-left: 1px solid var(--rule); padding-left: 18px; }
@@ -671,11 +667,6 @@ python check_submission.py check \
         <p class="label">Leaderboard</p>
         <h2>Public leaderboard</h2>
       </div>
-      <div class="toggle" id="metricSeg" role="tablist" aria-label="Ranking metric">
-        <button data-k="S" class="on">Primary S</button>
-        <button data-k="Sw">Safety-weighted</button>
-        <button data-k="worst">Worst-case</button>
-      </div>
     </div>
     <p class="muted">Scores on the <b>62 released chemicals</b> under the unperturbed prompts and the 81 released perturbations. The final ranking uses the hidden chemicals and held-back perturbations and is revealed on <span class="reveal-date"></span>. The board is empty until the first submissions are scored.</p>
 
@@ -957,8 +948,10 @@ window.SITE = {
   var upd = document.getElementById("updated"); if (upd) upd.textContent = D.updated || "";
   var f = function (x, d) { return x == null ? "—" : x.toFixed(d == null ? 3 : d); };
   var teams = (D.leaderboard || []).map(function (t) { var o = {}; for (var k in t) o[k] = t[k]; o.S = t.S != null ? t.S : t.mean - t.sd; return o; });
+  // S is the ranking metric. S_w and min s_p are tie-breaks, shown as columns but never
+  // sorted on, because sorting by a tie-break would imply a ranking that does not exist.
   var key = "S";
-  var metricName = { S: "S", Sw: "S<sub>w</sub>", worst: "min s<sub>p</sub>" };
+  var metricName = { S: "S" };
   document.querySelectorAll(".reveal-date").forEach(function (e) { e.textContent = D.finalReveal || ""; });
 
   var q = document.getElementById("queue");
@@ -1017,12 +1010,6 @@ window.SITE = {
     ? "<b>Final ranking</b><p>Published.</p>"
     : "<b>Final leaderboard locked</b><p>Hidden chemicals and held-back perturbations. Revealed " + esc(D.finalReveal || "") + ".</p>";
 
-  document.querySelectorAll("#metricSeg button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll("#metricSeg button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      key = b.getAttribute("data-k"); renderTable();
-    });
-  });
   renderTable(); renderScatter();
 
   
